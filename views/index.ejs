@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <%- include('./partials/bootCss') %>
+    <title>Chat App</title>
+</head>
+<body>
+    <%- include('./partials/navbar') %>
+    
+    <input type="text" id="message" placeholder="message here..">
+    <button id="sendBtn">Send</button>
+    <div id="receviedMessage"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io()
+        // socket.on('connect',()=>{
+        //     socket.emit('name','aryan')
+        // })
+        const sendBtn = document.getElementById('sendBtn')
+        const inputMessage = document.getElementById('message')
+        const allMessage = document.getElementById('receviedMessage')
+        
+    
+        let name=null
+        socket.on('userinfo', userInfo=>{
+            console.log( userInfo['name'])
+            name=userInfo['name']
+        })
+        socket.on('token',token=>{
+                const p = document.createElement('span')
+                if (token==document.cookie.split('=')[1]){
+                    name='you'
+                    
+                    p.style.backgroundColor="green"
+                    p.style.color="white"
+                    p.style.marginTop="5px"
+                    
+                } else {
+
+                    p.style.color="white"
+                    p.style.marginTop="5px"
+                    p.style.backgroundColor="red"
+                  
+
+                }
+                p.innerText = name
+                allMessage.append(p)
+        })
+        socket.on('message',message=>{
+            const p = document.createElement('p')
+            p.innerText = message
+            allMessage.appendChild(p)
+        })
+        sendBtn.addEventListener('click',(e)=>{
+            const message= inputMessage.value
+            // console.log(message)
+            token = document.cookie.split('=')[1]
+            socket.emit('token',token)
+            socket.emit("user-message",message)
+
+        })
+    </script>
+    <%- include('./partials/bootJS') %>
+
+</body>
+</html>
