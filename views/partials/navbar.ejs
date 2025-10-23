@@ -14,22 +14,37 @@
         </li>
         <li class="nav-item">
           <div class="container-fluid">
-              <form class="d-flex" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+              <form class="d-flex" role="search" method="post" action="/user/code">
+                <input class="form-control me-2" type="search" name='code' placeholder="Search" aria-label="Search"/>
                 <button class="btn btn-outline-success" type="submit">Search</button>
               </form>
             </div>
         </li>
-        <li class="nav-item dropdown">
+        <% if (locals.clientName) { %>
+          <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown link
+            Logged in
+
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li><a class="dropdown-item" href="#"><%=locals.clientName%></a></li>
+            <li><a class="dropdown-item" href="/user/logout">logout</a></li>
+            <!-- <li><a class="dropdown-item" href="#">Something else here</a></li> -->
           </ul>
         </li>
+        <% }else{%>
+           <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+             login/signup
+          </a>
+          <ul class="dropdown-menu">
+            <!-- <li><a class="dropdown-item" href="#">guest</a></li> -->
+            <li><a class="dropdown-item" href="/user/signin">signin</a></li>
+            <li><a class="dropdown-item" href="/user/signup">signup</a></li>
+          </ul>
+        </li> 
+        <% } %>
+
       </ul>
     </div>
   </div>

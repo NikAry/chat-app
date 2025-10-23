@@ -3,16 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <%- include('./partials/bootCss') %>
     <title>Chat App</title>
 </head>
 <body>
     <%- include('./partials/navbar') %>
+    <% if (!locals.clientName) { %>
+     
     
-    <input type="text" id="message" placeholder="message here..">
-    <button id="sendBtn">Send</button>
-    <div id="receviedMessage"></div>
+        <span style="border: 2px solid red; background-color: rgb(242, 158, 158); color: red; font-weight: bold; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">You are not logged in. Login to chat.</span> <br>
+        <input type="text" id="message" placeholder="message here..">
+        <button id="sendBtn" disabled>Send</button>
+    <% } else{ %>       
+      
+        <input type="text" id="message" placeholder="message here..">
+        <button id="sendBtn">Send</button>
+    <%}%>
+    <% if (locals.friend) { %>
+        <p><%= locals.friend['name'] %></p>
+    <% } %>
+       <div id="receviedMessage"></div>
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const socket = io()
@@ -25,34 +35,48 @@
         
     
         let name=null
-        socket.on('userinfo', userInfo=>{
+        socket.on('userinfo', async userInfo=>{
             console.log( userInfo['name'])
-            name=userInfo['name']
+            name= await userInfo['name']
         })
         socket.on('token',token=>{
-                const p = document.createElement('span')
+               
                 if (token==document.cookie.split('=')[1]){
                     name='you'
                     
-                    p.style.backgroundColor="green"
-                    p.style.color="white"
-                    p.style.marginTop="5px"
+                    // p.style.backgroundColor="green"
+                    // p.style.color="white"
+                    // p.style.marginTop="5px"
                     
                 } else {
 
-                    p.style.color="white"
-                    p.style.marginTop="5px"
-                    p.style.backgroundColor="red"
+                    // p.style.color="white"
+                    // p.style.marginTop="5px"
+                    // p.style.backgroundColor="red"
                   
 
                 }
-                p.innerText = name
-                allMessage.append(p)
+
         })
         socket.on('message',message=>{
-            const p = document.createElement('p')
-            p.innerText = message
+            const p = document.createElement('span')
+            const b = document.createElement('span')
+
+            if (name=='you') {
+                p.style.backgroundColor="green"
+                p.style.color="white"
+                p.style.marginTop="5px"
+                    
+            }
+            else{
+                p.style.color="white"
+                p.style.marginTop="5px"
+                p.style.backgroundColor="red"
+            }
+            p.innerText = `${name}\n`
+            b.innerText = `${message}\n`
             allMessage.appendChild(p)
+            allMessage.appendChild(b)
         })
         sendBtn.addEventListener('click',(e)=>{
             const message= inputMessage.value

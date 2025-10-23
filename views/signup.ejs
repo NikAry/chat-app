@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('./partials/fontAwesome')%>
     <%- include('./partials/bootCss')%>
     <title>Signup</title>
 </head>
@@ -22,14 +23,35 @@
             <div class="mb-3">
                 <label for="exampleInputPassword1" class="form-label">Password</label>
                 <input type="password" class="form-control" name="password" id="exampleInputPassword1">
+                <a href="" id="showPass"><i class="fa-solid fa-eye"></i></a>
             </div>
             <div class="mb-3">
                 <label for="codeClient" class="form-label">Code</label>
-                <input type="password" class="form-control" name="code" id="exampleInputPassword1">
+                <input type="text" class="form-control" name="code" id="code">  
+
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
     </div>
     <%- include('./partials/bootJS')%>
+    <script>
+  const showPass = document.getElementById('showPass');
+  const pass = document.getElementById('exampleInputPassword1');
+  const icon = showPass.querySelector('i');
+
+  showPass.addEventListener("click", (e) => {
+    e.preventDefault();
+    // Toggle password visibility
+    if (pass.type === "password") {
+      pass.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      pass.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  });
+</script>
 </body>
 </html>

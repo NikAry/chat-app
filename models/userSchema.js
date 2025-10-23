@@ -22,8 +22,16 @@ const userSchema= new mongoose.Schema({
 userSchema.static('userFind',async function (email,password){
     const client=await this.findOne({email})
     if(!client) throw new Error('No id with this email')
-    const token= tokenGenerator(client)
-    return token
+   else { const token= tokenGenerator(client)
+         return {token,client}
+    }
+   
+})
+userSchema.static('codeFinder',async function(code){
+    const friend = await this.findOne({code})
+    if(!friend) throw new Error('No friend with this code')
+    else return friend
+
 })
 const user= mongoose.model('user',userSchema)
 
