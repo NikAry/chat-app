@@ -1,13 +1,13 @@
-const JWT = require('jsonwebtoken')
+import JWT from 'jsonwebtoken'
+import 'dotenv/config'
 
-const secretKey = 'chatApp0924'
+const secretKey = process.env.secret_Key
 
 function tokenGenerator(user){
     const payload={
         id: user._id,
         name: user.name,
         email: user.email,
-        password: user.password,
         code: user.code,
     }
     const token =  JWT.sign(payload,secretKey)
@@ -25,4 +25,4 @@ function tokenVerification(token) {
 }
 
 
-module.exports = {tokenGenerator,tokenVerification}
+export {tokenGenerator,tokenVerification}

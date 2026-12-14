@@ -1,4 +1,4 @@
-const {tokenVerification} = require('../authentication/tokenGenVer')
+import {tokenVerification} from '../authentication/tokenGenVer.js'
 
 let loggedCilent = []
 
@@ -22,4 +22,4 @@ function onlineEmails(email){
     return true
 }
 
-module.exports = {onlineEmails,offlineEmail}
+export {onlineEmails,offlineEmail}

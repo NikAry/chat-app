@@ -1,5 +1,8 @@
-const path = require('path')
-const fs = require('fs')
+import path from 'path'
+import fs from 'fs'
+import {fileURLToPath} from 'url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 function logBook(loggedUser) {
     fs.appendFile(path.resolve(__dirname,'./log.txt'),`${JSON.stringify(loggedUser)}-{${Date.now()}}\n`,(err)=>{
@@ -8,4 +11,4 @@ function logBook(loggedUser) {
     return loggedUser
 }
 
-module.exports = {logBook}
+export {logBook}

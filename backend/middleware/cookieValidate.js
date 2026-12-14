@@ -1,4 +1,5 @@
-const {tokenVerification}=require('../authentication/tokenGenVer')
+import {tokenVerification} from '../authentication/tokenGenVer.js'
+
 function validateCookie(cookiename){
     return (req,res,next)=>{
         const cookieValue= req.cookies[cookiename]
@@ -19,4 +20,4 @@ function validateCookie(cookiename){
     }
 }
 
-module.exports={validateCookie}
+export {validateCookie}
