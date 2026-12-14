@@ -1,17 +1,18 @@
-const express = require('express')
-const path =  require("path")
-const http = require("http")
-const {Server} = require('socket.io')
+import express from 'express'
+import path from 'path'
+import http from 'http'
+import {Server} from 'socket.io'
+import mongoose from 'mongoose'
+import cookieParser from 'cookie-parser'
+import {userRouter} from './routes/userRoutes.js'
+import {validateCookie} from './middleware/cookieValidate.js'
+import {tokenVerification} from './authentication/tokenGenVer.js'
+
 const port=9000
-const mongoose= require ('mongoose')
-// const JWT = require('jsonwebtoken')
 const app = express()
-const cookieParser = require('cookie-parser')
 const server = http.createServer(app)
 const io  = new Server(server)
-const {userRouter} = require('./routes/userRoutes')
-const {validateCookie} = require('./middleware/cookieValidate')
-const {tokenVerification} = require('./authentication/tokenGenVer')
+
 mongoose.connect("mongodb://127.0.0.1:27017/chatApp").then((e)=>{console.log('Mongo DB connected')})
 
 app.use(cookieParser())
@@ -21,13 +22,13 @@ app.use(express.static(path.resolve('./public')))
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-const jwt = require("jsonwebtoken");
+
 
 app.use((req, res, next) => {
   const token = req.cookies?.token; // or however you store it
   if (token) {
     try {
-      const client = jwt.verify(token, 'chatApp0924');
+      const client = tokenVerification(token)
       res.locals.clientName = client.name; // so it's available to all EJS
     } catch (err) {
       res.locals.clientName = null;
@@ -56,7 +57,7 @@ io.on('connection', (socket)=>{
     })
     socket.on(("user-message"),(message)=>{
         // console.log("new chat",message)
-        socketId=socket.id
+        const socketId=socket.id
         // io.emit('token',token)
         io.emit('socketId',socketId)
         io.emit('message',message)    

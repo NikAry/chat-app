@@ -1,5 +1,6 @@
-const mongoose = require('mongoose')
-const {tokenGenerator,tokenVerification} = require('../authentication/tokenGenVer')
+import mongoose from 'mongoose'
+import {tokenGenerator} from '../authentication/tokenGenVer.js'
+
 const userSchema= new mongoose.Schema({
     name:{
         type: String,
@@ -19,7 +20,7 @@ const userSchema= new mongoose.Schema({
     }
 },{timestamps:true})
 
-userSchema.static('userFind',async function (email,password){
+userSchema.static('userFind',async function (email){
     const client=await this.findOne({email})
     if(!client) throw new Error('No id with this email')
    else { const token= tokenGenerator(client)
@@ -35,4 +36,4 @@ userSchema.static('codeFinder',async function(code){
 })
 const user= mongoose.model('user',userSchema)
 
-module.exports={user}
+export {user}

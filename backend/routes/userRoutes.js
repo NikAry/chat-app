@@ -1,9 +1,8 @@
-const {Router} = require('express')
-const {user} = require('../models/userSchema')
-const {logBook} = require('../logBook/log')
+import {Router} from 'express'
+import {user} from '../models/userSchema.js'
+import {logBook} from '../logBook/log.js'
+import {onlineEmails,offlineEmail} from '../logBook/logControl.js'
 
-
-const {onlineEmails,offlineEmail} = require('../logBook/logControl')
 const userRouter= Router()
 
 
@@ -57,4 +56,4 @@ userRouter.post('/code',async(req,res)=>{
     // console.log(friend)
      return res.render('index',{friend:friend})
 })
-module.exports={userRouter}
+export {userRouter}
